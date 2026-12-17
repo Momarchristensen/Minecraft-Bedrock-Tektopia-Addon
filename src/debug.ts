@@ -27,6 +27,8 @@ import { getItemFrameStructureLocation } from "./item_frames"
 
 import { getPathNodeBlockState } from "./path"
 
+import { Registry } from "./registry"
+
 import {
     addVector,
     addVectors,

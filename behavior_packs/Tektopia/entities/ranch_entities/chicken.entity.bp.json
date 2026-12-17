@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.60",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:chicken",
@@ -178,13 +178,13 @@
           "family_types": [
             "baby_undead"
           ],
-          "seats": {
+          "seats": [{
             "position": [
               0.0,
               0.48,
               0.0
             ]
-          }
+          }]
         },
         "minecraft:behavior.follow_mob": {
           "priority": 3,

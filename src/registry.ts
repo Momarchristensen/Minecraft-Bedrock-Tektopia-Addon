@@ -389,5 +389,12 @@ export const Registry = defineRegistry({
         }
 
         return recipes
-    }
+    },
+
+    craftingRecipeInputs: (): string[] => [...new Set(
+        Registry.craftingRecipes.flatMap(recipe =>
+            (Array.isArray(recipe.input) ? recipe.input : [recipe.input])
+                .map(item => item.id)
+        ).flat()
+    )]
 })

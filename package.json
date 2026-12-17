@@ -28,9 +28,9 @@
     "typescript-eslint": "^8.71.0"
   },
   "dependencies": {
-    "@minecraft/debug-utilities": "^1.0.0-beta.1.26.52-stable",
-    "@minecraft/server": "^2.11.0-beta.1.26.52-stable",
-    "@minecraft/server-ui": "^2.3.0-beta.1.26.52-stable",
+    "@minecraft/debug-utilities": "^1.0.0-beta.1.26.70-stable",
+    "@minecraft/server": "^2.13.0-beta.1.26.70-stable",
+    "@minecraft/server-ui": "^2.5.0-beta.1.26.70-stable",
     "async-lz-string": "^1.1.0",
     "lz-string": "^1.5.0"
   },

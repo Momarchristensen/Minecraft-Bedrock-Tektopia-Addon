@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.20",
+  "format_version": "1.26.60",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:sheep",
@@ -44,13 +44,13 @@
           "family_types": [
             "baby_undead"
           ],
-          "seats": {
+          "seats": [{
             "position": [
               0.0,
               0.9,
               0.0
             ]
-          }
+          }]
         }
       },
       "minecraft:rideable_wooly": {
@@ -59,13 +59,13 @@
           "family_types": [
             "baby_undead"
           ],
-          "seats": {
+          "seats": [{
             "position": [
               0.0,
               0.975,
               0.0
             ]
-          }
+          }]
         }
       },
       "minecraft:sheep_baby": {
@@ -96,13 +96,13 @@
           "family_types": [
             "baby_undead"
           ],
-          "seats": {
+          "seats": [{
             "position": [
               0.0,
               0.70,
               -0.3
             ]
-          }
+          }]
         }
       },
       "minecraft:sheep_adult": {
@@ -256,7 +256,7 @@
             "spawn_items": {
               "table": "loot_tables/entities/sheep_shear.json"
             },
-            "play_sounds": "shear",
+            "play_sounds": ["shear"],
             "interact_text": "action.interact.shear",
             "vibration": "shear",
             "on_interact": {
@@ -327,19 +327,19 @@
         "time_until_eat": 1.8,
         "eat_and_replace_block_pairs": [
           {
-            "eat_block": "grass",
+            "eat_block": "minecraft:grass_block",
             "replace_block": "dirt"
           },
           {
-            "eat_block": "tallgrass",
+            "eat_block": "minecraft:tall_grass",
             "replace_block": "air"
           },
           {
-            "eat_block": "short_dry_grass",
+            "eat_block": "minecraft:short_dry_grass",
             "replace_block": "air"
           },
           {
-            "eat_block": "tall_dry_grass",
+            "eat_block": "minecraft:tall_dry_grass",
             "replace_block": "air"
           }
         ],

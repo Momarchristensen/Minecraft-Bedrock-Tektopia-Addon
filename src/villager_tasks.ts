@@ -137,12 +137,6 @@ export interface Task {
     requiresTool: boolean
 }
 
-export const CRAFTING_ITEMS: VillagerConfig["pickupItems"] = () => [
-    "minecraft:stick",
-    ...Registry.plankTypes,
-    "minecraft:charcoal"
-]
-
 function createDepositPlan(
     inventory: Container,
     pickupItems: VillagerConfig["pickupItems"],
@@ -262,7 +256,7 @@ export const tektopiaVillagers: Record<string, VillagerConfig> = {
                 this.pickupItems,
                 counts => Object.entries(counts).some(([key, count]) => !key.includes("_seeds") && count > 5),
                 seedKeep,
-                CRAFTING_ITEMS
+                Registry.craftingRecipeInputs
             )
         },
         sleepTime: {
@@ -317,7 +311,7 @@ export const tektopiaVillagers: Record<string, VillagerConfig> = {
                 Object.fromEntries(
                     Registry.saplingTypes.map(sapling => [sapling, 16])
                 ),
-                CRAFTING_ITEMS
+                Registry.craftingRecipeInputs
             )
         },
         sleepTime: {
@@ -397,7 +391,7 @@ export const tektopiaVillagers: Record<string, VillagerConfig> = {
                     return total >= 192
                 },
                 undefined,
-                CRAFTING_ITEMS
+                Registry.craftingRecipeInputs
             )
         },
         sleepTime: {
@@ -491,7 +485,7 @@ export const tektopiaVillagers: Record<string, VillagerConfig> = {
                 },
                 counts => Object.entries(counts).some(([itemId, count]) => itemId === "minecraft:milk_bucket" ? true : count > 6),
                 undefined,
-                CRAFTING_ITEMS
+                Registry.craftingRecipeInputs
             )
         },
         sleepTime: {
@@ -571,7 +565,7 @@ export const tektopiaVillagers: Record<string, VillagerConfig> = {
                 this.pickupItems,
                 counts => Object.values(counts).some(count => count > 6),
                 undefined,
-                CRAFTING_ITEMS
+                Registry.craftingRecipeInputs
             )
         },
         sleepTime: {
@@ -668,6 +662,7 @@ export const tektopiaVillagers: Record<string, VillagerConfig> = {
         },
         tool: undefined
     },
+
     "tektopia:villager_chef": {
         customTasks: [
             {
@@ -701,6 +696,7 @@ export const tektopiaVillagers: Record<string, VillagerConfig> = {
         },
         tool: undefined
     },
+
     "tektopia:enchanter": {
         customTasks: [
             {

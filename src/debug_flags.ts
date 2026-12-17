@@ -13,7 +13,7 @@ export const debugFlags = {
     depositWarnings: false,
     nodeUpdatedWarnings: false,
     rancherPenParticles: false,
-    rancherAvoidedGateParticles: false,
+    blockedGateParticles: false,
     itemFrameFloorParticles: false,
     tickRateActionBar: false
 }

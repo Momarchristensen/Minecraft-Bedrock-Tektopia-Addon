@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.30",
+  "format_version": "1.26.60",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:donkey",
@@ -87,9 +87,9 @@
           "seat_count": 1,
           "family_types": ["player", "baby_undead"],
           "interact_text": "action.interact.mount",
-          "seats": {
+          "seats": [{
             "position": [0.0, 0.925, -0.2]
-          }
+          }]
         },
         "minecraft:behavior.mount_pathing": {
           "priority": 2,
@@ -134,16 +134,16 @@
           ],
           "auto_reject_items": [
             {
-              "item": "horsearmorleather"
+              "item": "minecraft:leather_horse_armor"
             },
             {
-              "item": "horsearmoriron"
+              "item": "minecraft:iron_horse_armor"
             },
             {
-              "item": "horsearmorgold"
+              "item": "minecraft:golden_horse_armor"
             },
             {
-              "item": "horsearmordiamond"
+              "item": "minecraft:diamond_horse_armor"
             },
             {
               "item": "minecraft:copper_horse_armor"
@@ -244,7 +244,7 @@
               "drop_item_slot": "0",
               "drop_item_y_offset": 1.1,
               "interact_text": "action.interact.removesaddle",
-              "play_sounds": "unsaddle",
+              "play_sounds": ["unsaddle"],
               "vibration": "shear"
             }
           ]
@@ -254,9 +254,9 @@
           "crouching_skip_interact": true,
           "family_types": ["player"],
           "interact_text": "action.interact.ride.horse",
-          "seats": {
+          "seats": [{
             "position": [0.0, 0.925, -0.2]
-          }
+          }]
         },
         "minecraft:behavior.player_ride_tamed": {},
         "minecraft:inventory": {
@@ -339,11 +339,11 @@
               "drop_item_slot": "0",
               "drop_item_y_offset": 1.1,
               "interact_text": "action.interact.removesaddle",
-              "play_sounds": "unsaddle",
+              "play_sounds": ["unsaddle"],
               "vibration": "shear"
             },
             {
-              "play_sounds": "armor.equip_generic",
+              "play_sounds": ["armor.equip_generic"],
               "on_interact": {
                 "filters": {
                   "all_of": [
@@ -442,7 +442,7 @@
               "drop_item_slot": "0",
               "drop_item_y_offset": 1.1,
               "interact_text": "action.interact.removesaddle",
-              "play_sounds": "unsaddle",
+              "play_sounds": ["unsaddle"],
               "vibration": "shear"
             }
           ]

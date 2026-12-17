@@ -1724,6 +1724,8 @@ function* refreshRanchEntities(villageList: Village[], callback: () => void): Ge
                     villagerEntities.push(rancherEntity.id)
                 }
 
+                rancherEntity.nameTag = "tektopia_villager"
+
                 if (debugFlags.rancherDebugNameTags) {
                     rancherEntity.nameTag = [
                         `Ranch entity: ${rancherEntity.typeId}`,

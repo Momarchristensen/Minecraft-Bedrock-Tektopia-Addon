@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.30",
+  "format_version": "1.26.60",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:trader_llama",
@@ -65,9 +65,9 @@
           "seat_count": 1,
           "family_types": ["player"],
           "interact_text": "action.interact.mount",
-          "seats": {
+          "seats": [{
             "position": [0.0, 1.17, -0.3]
-          }
+          }]
         },
         "minecraft:tamemount": {
           "min_temper": 0,
@@ -86,16 +86,16 @@
           ],
           "auto_reject_items": [
             {
-              "item": "horsearmorleather"
+              "item": "minecraft:leather_horse_armor"
             },
             {
-              "item": "horsearmoriron"
+              "item": "minecraft:iron_horse_armor"
             },
             {
-              "item": "horsearmorgold"
+              "item": "minecraft:golden_horse_armor"
             },
             {
-              "item": "horsearmordiamond"
+              "item": "minecraft:diamond_horse_armor"
             },
             {
               "item": "minecraft:copper_horse_armor"
@@ -211,9 +211,9 @@
           "crouching_skip_interact": true,
           "family_types": ["player"],
           "interact_text": "action.interact.ride.horse",
-          "seats": {
+          "seats": [{
             "position": [0.0, 1.17, -0.3]
-          }
+          }]
         },
         "minecraft:inventory": {
           "inventory_size": 16,
@@ -234,7 +234,7 @@
         "minecraft:interact": {
           "interactions": [
             {
-              "play_sounds": "armor.equip_generic",
+              "play_sounds": ["armor.equip_generic"],
               "on_interact": {
                 "filters": {
                   "all_of": [
@@ -274,7 +274,10 @@
         },
         "minecraft:behavior.ranged_attack": {
           "priority": 2,
-          "attack_radius": 64,
+          "attack_range": {
+            "min": 0,
+            "max": 64
+          },
           "charge_shoot_trigger": 2,
           "charge_charged_trigger": 1
         }
@@ -290,7 +293,10 @@
         },
         "minecraft:behavior.ranged_attack": {
           "priority": 2,
-          "attack_radius": 64,
+          "attack_range": {
+            "min": 0,
+            "max": 64
+          },
           "charge_shoot_trigger": 2,
           "charge_charged_trigger": 1
         }
@@ -305,7 +311,10 @@
         },
         "minecraft:behavior.ranged_attack": {
           "priority": 2,
-          "attack_radius": 64,
+          "attack_range": {
+            "min": 0,
+            "max": 64
+          },
           "charge_shoot_trigger": 2,
           "charge_charged_trigger": 1
         }

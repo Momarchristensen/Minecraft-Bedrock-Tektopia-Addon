@@ -25,7 +25,7 @@
                 ]
             },
             "geometry": {
-                "default": "geometry.tektopia_miner"
+                "default": "geometry.tektopia_miner_male"
             },
             "sound_effects": {
                 "hit.wood": "hit.wood",

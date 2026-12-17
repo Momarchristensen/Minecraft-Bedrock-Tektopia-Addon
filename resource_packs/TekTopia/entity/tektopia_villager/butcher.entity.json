@@ -25,7 +25,7 @@
                 ]
             },
             "geometry": {
-                "default": "geometry.tektopia_butcher"
+                "default": "geometry.tektopia_butcher_male"
             },
             "sound_effects": {
                 "hit.wood": "hit.wood",

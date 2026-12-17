@@ -1,5 +1,5 @@
 {
-    "format_version": "1.26.50",
+    "format_version": "1.26.60",
     "minecraft:block": {
         "description": {
             "identifier": "tektopia:waxed_copper_chest_item",
@@ -32,9 +32,7 @@
             "minecraft:destructible_by_mining": true,
             "minecraft:selection_box": true,
             "minecraft:collision_box": false,
-            "tektopia:display_block": {
-               
-            },
+            "tektopia:display_block": {},
             "minecraft:sound": {
                 "sound": "copper_chest"
             },

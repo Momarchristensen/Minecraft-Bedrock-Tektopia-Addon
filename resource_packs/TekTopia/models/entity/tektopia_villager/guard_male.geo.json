@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.tektopia_guard",
+				"identifier": "geometry.tektopia_guard_male",
 				"texture_width": 512,
 				"texture_height": 256,
 				"visible_bounds_width": 4,

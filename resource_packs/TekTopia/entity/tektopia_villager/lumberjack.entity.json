@@ -25,7 +25,7 @@
                 ]
             },
             "geometry": {
-                "default": "geometry.tektopia_lumberjack"
+                "default": "geometry.tektopia_lumberjack_male"
             },
             "sound_effects": {
                 "hit.wood": "hit.wood",

@@ -1,5 +1,5 @@
 {
-    "format_version": "1.26.50",
+    "format_version": "1.26.60",
     "minecraft:entity": {
         "description": {
             "identifier": "tektopia:villager_farmer",
@@ -76,7 +76,7 @@
                 "value": 0.5
             },
             "minecraft:inventory": {
-                "inventory_size": 27,
+                "inventory_size": 36,
                 "private": false,
                 "container_type": "inventory"
             },

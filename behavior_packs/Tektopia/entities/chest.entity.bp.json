@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.20",
+  "format_version": "1.26.60",
   "minecraft:entity": {
     "description": {
       "identifier": "tektopia:chest_display",

@@ -165,14 +165,13 @@ function isPenWorkerType(typeId: string) {
     return typeId === "tektopia:villager_rancher" || typeId === "tektopia:villager_butcher"
 }
 
-const GATE_OPEN_CLEARANCE = 0.5
-const GATE_CLOSE_TRIGGER = 1
-const GATE_WAIT_TICKS = 100
+const GATE_ANIMAL_CLEARANCE = 1
+const GATE_REROUTE_TICKS = 100
 const CHEST_OPEN_WAIT_TICKS = 10
-const PEN_SKIP_TICKS = 600
 const BUTCHER_SKIP_TICKS = 1200
 const BUTCHER_GIVE_UP_TICKS = 1200
 const unreachableItemEntities = new Set<Entity>()
+const blockedGateParticleTicks = new Map<string, number>()
 
 function getOpenableBlock(block: Block): Block | undefined {
     if (block.isDoor && block.permutation.getState("upper_block_bit") === true) {
@@ -517,8 +516,8 @@ export class Villager {
     private openedChest?: Vector3
     private herdPathTarget?: { structure: LocationString, location: Vector3 }
     private readonly skippedGates = new Map<LocationString, number>()
-    private gateHold?: { key: LocationString, since: number }
     private readonly skippedPens = new Map<LocationString, number>()
+    private readonly rerouteGates = new Map<LocationString, number>()
     private readonly skippedButcherEntities = new Map<string, number>()
     private lastButcherLeash?: { id: string, tick: number }
     private static readonly unleashableTypes = new Set<string>()
@@ -2406,8 +2405,8 @@ export class Villager {
         if ((system.currentTick + villager.index) % doorCheckInterval === 0) {
             villager.closeFarDoors()
         }
-        if ((system.currentTick + villager.index) % 10 === 0 && debugFlags.rancherAvoidedGateParticles) {
-            villager.showAvoidedGateParticles()
+        if (debugFlags.blockedGateParticles && (system.currentTick + villager.index) % 10 === 0) {
+            villager.showBlockedGateParticles()
         }
 
         const village = villager.getVillage()
@@ -3736,11 +3735,22 @@ export class Villager {
         if (gate.permutation.getState("open_bit") === true) {
             return false
         }
-        const penKey = village.penTiles.get(locationToString(gate.location))
+        return this.hasAnimalAtGate(village, gate.location, ignoreEntityId)
+    }
+
+    private hasAnimalAtGate(village: Village, gateLocation: Vector3, ignoreEntityId?: string) {
+        const penKey = village.penTiles.get(locationToString(gateLocation))
         if (penKey === undefined) {
             return false
         }
-        return this.hasPennedEntityNear(village, centerVector(gate.location), GATE_OPEN_CLEARANCE, penKey, ignoreEntityId)
+        return this.hasPennedEntityNear(village, centerVector(gateLocation), GATE_ANIMAL_CLEARANCE, penKey, ignoreEntityId)
+    }
+
+    private shouldGateStayOpen(village: Village, gateLocation: Vector3, leashedEntity: Entity | undefined, includeSelfPath = true) {
+        if (isPenWorkerType(this.typeId) && this.hasAnimalAtGate(village, gateLocation, leashedEntity?.id)) {
+            return false
+        }
+        return this.shouldKeepDoorOpen(village, centerVector(gateLocation), leashedEntity, includeSelfPath)
     }
 
     private hasUnblockedOtherGate(village: Village, penKey: LocationString, gateKey: LocationString, ignoreEntityId?: string) {
@@ -3750,7 +3760,7 @@ export class Villager {
                 continue
             }
             const node = village.pathNodes[otherKey]
-            if (node === undefined || node.neighbors.length === 0) {
+            if (node === undefined || node.neighbors.length === 0 || !checkRequirement(this.typeId, node.requirement)) {
                 continue
             }
             const block = this.dimension.getBlockSafe(other)
@@ -3776,20 +3786,24 @@ export class Villager {
         const ignoreEntityId = this.getLeashedEntity()?.id
         let avoided: Set<LocationString> | undefined
         for (const penKey of village.penCache.keys()) {
-            const gates = village.getPenGates(penKey)
-            if (gates.length < 2) {
-                continue
-            }
-
+            let gateCount = 0
             const blocked: LocationString[] = []
-            for (const gate of gates) {
+            for (const gate of village.getPenGates(penKey)) {
                 const block = this.dimension.getBlockSafe(gate)
-                if (block !== undefined && this.isGateBlocked(village, block, ignoreEntityId)) {
+                if (block === undefined || !Registry.fenceGateTypes.includes(block.typeId)) {
+                    continue
+                }
+                const node = village.pathNodes[locationToString(gate)]
+                if (node === undefined || node.neighbors.length === 0 || !checkRequirement(this.typeId, node.requirement)) {
+                    continue
+                }
+                gateCount++
+                if (this.isGateBlocked(village, block, ignoreEntityId)) {
                     blocked.push(locationToString(gate))
                 }
             }
 
-            if (blocked.length === 0 || blocked.length === gates.length) {
+            if (gateCount < 2 || blocked.length === 0 || blocked.length === gateCount) {
                 continue
             }
             avoided ??= new Set()
@@ -3797,21 +3811,58 @@ export class Villager {
                 avoided.add(key)
             }
         }
+        for (const [key, until] of this.rerouteGates) {
+            if (until <= system.currentTick) {
+                this.rerouteGates.delete(key)
+                continue
+            }
+            const penKey = village.penTiles.get(key)
+            if (penKey !== undefined && this.hasUnblockedOtherGate(village, penKey, key, ignoreEntityId)) {
+                avoided ??= new Set()
+                avoided.add(key)
+            }
+        }
         return avoided
     }
 
-    private showAvoidedGateParticles() {
-        const avoided = this.getAvoidedNodes()
-        if (avoided === undefined) {
+    private showBlockedGateParticles() {
+        const village = this.getVillage()
+        if (village === undefined) {
             return
         }
-        for (const key of avoided) {
-            const center = centerVector(stringToLocationCached(key))
-            for (const yOffset of [0, 0.5, 1, 1.5]) {
-                try {
-                    this.dimension.spawnParticle("minecraft:villager_angry", addVector(center, "y", yOffset))
+
+        const tick = system.currentTick
+        const lastTick = blockedGateParticleTicks.get(village.centerString)
+        if (lastTick !== undefined && tick - lastTick < 10) {
+            return
+        }
+        blockedGateParticleTicks.set(village.centerString, tick)
+
+        const ignoreEntityId = this.getLeashedEntity()?.id
+        const shown = new Set<LocationString>()
+        for (const penKey of village.penCache.keys()) {
+            for (const gate of village.getPenGates(penKey)) {
+                const key = locationToString(gate)
+                if (shown.has(key)) {
+                    continue
                 }
-                catch { }
+                shown.add(key)
+
+                const block = this.dimension.getBlockSafe(gate)
+                if (block === undefined || !Registry.fenceGateTypes.includes(block.typeId)) {
+                    continue
+                }
+                if (!this.isGateBlocked(village, block, ignoreEntityId)) {
+                    continue
+                }
+
+                const center = centerVector(gate)
+                for (const yOffset of [0, 0.5, 1, 1.5]) {
+                    try {
+                        this.dimension.spawnParticle("minecraft:villager_angry", addVector(center, "y", yOffset))
+                    }
+                    catch { }
+                }
             }
         }
     }
@@ -3824,43 +3875,18 @@ export class Villager {
         const key = locationToString(gate.location)
         const ignoreEntityId = this.getLeashedEntity()?.id
         if (!this.isGateBlocked(village, gate, ignoreEntityId)) {
-            this.gateHold = undefined
             return false
         }
 
-        const now = system.currentTick
-        if (this.gateHold?.key !== key) {
-            this.gateHold = { key, since: now }
-        }
-        if (now - this.gateHold.since < GATE_WAIT_TICKS) {
-            return true
-        }
-
-        this.gateHold = undefined
         const penKey = village.penTiles.get(key)
         if (penKey !== undefined && this.hasUnblockedOtherGate(village, penKey, key, ignoreEntityId)) {
+            this.rerouteGates.set(key, system.currentTick + GATE_REROUTE_TICKS)
             this.stopPath()
         }
         else {
-            if (penKey !== undefined) {
-                this.skippedPens.set(penKey, now + PEN_SKIP_TICKS)
-            }
-            this.abandonGateBlockedTask()
+            this.rerouteGates.delete(key)
         }
         return true
-    }
-
-    private abandonGateBlockedTask() {
-        this.getLeashedEntity()?.getComponent(EntityComponentTypes.Leashable)?.unleash()
-        this.stopPath()
-        this.taskContext.herdEntity = undefined
-        this.taskContext.breedableEntity = undefined
-        this.taskContext.breedableMate = undefined
-        this.taskContext.shearableEntity = undefined
-        this.taskContext.killingEntity = undefined
-        this.taskContext.fullAnimalPen = undefined
-        this.lastButcherLeash = undefined
-        this.cancelTask()
     }
 
     craftItem(step: CraftStep) {
@@ -3898,6 +3924,7 @@ export class Villager {
         }
 
         const villagerLocation = this.location
+        const leashedEntity = this.getLeashedEntity()
         let closestGate: Vector3 | undefined
         let closestDistance = Infinity
 
@@ -3929,6 +3956,9 @@ export class Villager {
                 }
 
                 if (this.hasPlayerNearGate(gateLocation)) {
+                    continue
+                }
+                if (this.shouldGateStayOpen(village, gateLocation, leashedEntity, false)) {
                     continue
                 }
 
@@ -4167,6 +4197,11 @@ export class Villager {
             }
             if (villager.getGatesClaimedByOthers().has(key)) {
                 villager.giveUpClosingGate(key)
+                return
+            }
+            const village = villager.getVillage()
+            if (village !== undefined && villager.shouldGateStayOpen(village, gateLocation, villager.getLeashedEntity(), false)) {
+                villager.giveUpClosingGate(key, GATE_PLAYER_COOLDOWN_TICKS)
                 return
             }
         }
@@ -6615,9 +6650,9 @@ export class Villager {
         return false
     }
 
-    private shouldKeepDoorOpen(village: Village, center: Vector3, leashedEntity: Entity | undefined) {
+    private shouldKeepDoorOpen(village: Village, center: Vector3, leashedEntity: Entity | undefined, includeSelfPath = true) {
         const nextNode = this.nextPathNode
-        if (this.isPathing && nextNode !== undefined && calculateDistance(center, nextNode, true) < 0.75) {
+        if (includeSelfPath && this.isPathing && nextNode !== undefined && calculateDistance(center, nextNode, true) < 0.75) {
             return true
         }
 
@@ -6668,9 +6703,7 @@ export class Villager {
                 continue
             }
 
-            const animalAtGate = isPenWorkerType(this.typeId)
-                && this.hasPennedEntityNear(village, center, GATE_CLOSE_TRIGGER, undefined, leashedEntity?.id)
-            if (!animalAtGate && this.shouldKeepDoorOpen(village, center, leashedEntity)) {
+            if (this.shouldGateStayOpen(village, location, leashedEntity)) {
                 continue
             }
 
@@ -6761,7 +6794,7 @@ export class Villager {
                 const pathNodeBlock = dimension.getBlockSafe(currentPathNode)
                 const inBlock = dimension.getBlockSafe(entityLocation)
                 if (inBlock !== undefined) {
-                    if (inBlock.isOpenable) {
+                    if (inBlock.isOpenable && !(isPenWorkerType(villager.typeId) && villager.isGateBlocked(village, inBlock, villager.getLeashedEntity()?.id))) {
                         villager.openDoor(inBlock)
                     }
                 }

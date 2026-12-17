@@ -1,5 +1,5 @@
 {
-   "format_version": "1.26.50",
+   "format_version": "1.26.60",
    "sound_definitions": {
       "entity.tektopia_villager.harvest": {
          "category": "neutral",
@@ -274,70 +274,70 @@
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_short_1",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/short_1"
+            "sounds/entity/tektopia_villager/flute/short/1"
          ]
       },
       "flute_short_2": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_short_2",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/short_2"
+            "sounds/entity/tektopia_villager/flute/short/2"
          ]
       },
       "flute_short_3": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_short_3",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/short_3"
+            "sounds/entity/tektopia_villager/flute/short/3"
          ]
       },
       "flute_short_4": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_short_4",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/short_4"
+            "sounds/entity/tektopia_villager/flute/short/4"
          ]
       },
       "flute_short_5": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_short_5",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/short_5"
+            "sounds/entity/tektopia_villager/flute/short/5"
          ]
       },
       "flute_short_6": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_short_6",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/short_6"
+            "sounds/entity/tektopia_villager/flute/short/6"
          ]
       },
       "flute_short_7": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_short_7",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/short_7"
+            "sounds/entity/tektopia_villager/flute/short/7"
          ]
       },
       "flute_tavern_1": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_tavern_1",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/tavern_1"
+            "sounds/entity/tektopia_villager/flute/tavern/1"
          ]
       },
       "flute_tavern_2": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_tavern_2",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/tavern_2"
+            "sounds/entity/tektopia_villager/flute/tavern/2"
          ]
       },
       "flute_tavern_3": {
          "category": "neutral",
          "subtitle": "tektopia.subtitle.flute_tavern_3",
          "sounds": [
-            "sounds/entity/tektopia_villager/flute/tavern_3"
+            "sounds/entity/tektopia_villager/flute/tavern/3"
          ]
       }
    }

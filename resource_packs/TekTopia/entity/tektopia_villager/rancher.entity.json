@@ -25,7 +25,7 @@
                 ]
             },
             "geometry": {
-                "default": "geometry.tektopia_rancher"
+                "default": "geometry.tektopia_rancher_male"
             },
             "sound_effects": {
                 "hit.wood": "hit.wood",

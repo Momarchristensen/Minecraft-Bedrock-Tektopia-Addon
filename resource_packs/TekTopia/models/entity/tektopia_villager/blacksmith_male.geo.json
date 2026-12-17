@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.tektopia_lumberjack",
+				"identifier": "geometry.tektopia_blacksmith_male",
 				"texture_width": 64,
 				"texture_height": 64,
 				"visible_bounds_width": 4,
@@ -32,7 +32,7 @@
 					"parent": "ArmLeft",
 					"pivot": [-6, 16.5, 0],
 					"cubes": [
-						{"origin": [-8, 10, -2], "size": [4, 6, 4], "uv": [44, 48], "mirror": true}
+						{"origin": [-8, 10, -2], "size": [4, 6, 4], "uv": [44, 47], "mirror": true}
 					]
 				},
 				{
@@ -54,7 +54,7 @@
 					"parent": "ArmRight",
 					"pivot": [6, 16.5, 0],
 					"cubes": [
-						{"origin": [4, 10, -2], "size": [4, 6, 4], "uv": [44, 48], "mirror": true}
+						{"origin": [4, 10, -2], "size": [4, 6, 4], "uv": [44, 47], "mirror": true}
 					]
 				},
 				{
@@ -62,7 +62,7 @@
 					"parent": "ArmRightLower",
 					"pivot": [6, 11.5, -1],
 					"cubes": [
-						{"origin": [5.5, 11, -1.5], "size": [1, 1, 1], "uv": [15, 15], "mirror": true}
+						{"origin": [5.5, 11, -1.5], "size": [1, 1, 1], "uv": [60, 0], "mirror": true}
 					],
 					"locators": {
 						"left_item_sound": [6, 12, 0],
@@ -112,7 +112,7 @@
 					"parent": "Waist",
 					"pivot": [-2, 14, 0],
 					"cubes": [
-						{"origin": [-4, 6, -2], "size": [4, 6, 4], "uv": [0, 22], "mirror": true}
+						{"origin": [-4, 6, -2], "size": [4, 6, 4], "uv": [37, 0], "mirror": true}
 					]
 				},
 				{
@@ -128,7 +128,7 @@
 					"parent": "Waist",
 					"pivot": [2, 14, 0],
 					"cubes": [
-						{"origin": [0, 6, -2], "size": [4, 6, 4], "uv": [0, 22], "mirror": true}
+						{"origin": [0, 6, -2], "size": [4, 6, 4], "uv": [37, 0], "mirror": true}
 					]
 				},
 				{

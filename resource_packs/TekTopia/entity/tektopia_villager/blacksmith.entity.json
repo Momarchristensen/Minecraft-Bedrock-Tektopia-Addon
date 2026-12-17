@@ -25,7 +25,7 @@
                 ]
             },
             "geometry": {
-                "default": "geometry.tektopia_blacksmith"
+                "default": "geometry.tektopia_blacksmith_male"
             },
             "sound_effects": {
                 "hit.wood": "hit.wood",
